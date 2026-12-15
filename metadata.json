@@ -1,0 +1,6 @@
+{
+  "name": "Tropic Crush",
+  "description": "Glossy 3D tropical fruit match-3 puzzle game with special candy combos, colorful island levels, daily streak & lucky spin rewards, custom sound effects, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

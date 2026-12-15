@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cloud-synced player progression, tropical coin economy, daily streak state, lucky spin cooldown, unlocked board themes, and audio/haptics preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown on profile and celebration screens."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Current Tropical Coin balance earned from levels, streaks, and spin wheel."
+        },
+        "highestUnlockedLevel": {
+          "type": "integer",
+          "description": "Highest unlocked level number on the island saga map (1 to 15)."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Aggregate stars earned across all island levels (0 to 45)."
+        },
+        "streakDay": {
+          "type": "integer",
+          "description": "Current consecutive daily login streak count (0 to 7)."
+        },
+        "lastDailyClaimDate": {
+          "type": "string",
+          "description": "UTC/local calendar date (YYYY-MM-DD) of the most recent 7-day streak claim, or empty string."
+        },
+        "lastSpinDate": {
+          "type": "string",
+          "description": "Calendar date (YYYY-MM-DD) of the most recent free Daily Lucky Spin, or empty string."
+        },
+        "selectedThemeId": {
+          "type": "string",
+          "enum": ["lagoon", "sunset", "tiki"],
+          "description": "Currently active island board frame theme identifier."
+        },
+        "unlockedThemes": {
+          "type": "array",
+          "description": "Bounded list of unlocked board theme identifiers (max 5)."
+        },
+        "sfxEnabled": {
+          "type": "boolean",
+          "description": "Whether synthesized custom sound effects are enabled."
+        },
+        "hapticsEnabled": {
+          "type": "boolean",
+          "description": "Whether tactile vibration feedback is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coins",
+        "highestUnlockedLevel",
+        "totalStars",
+        "streakDay",
+        "lastDailyClaimDate",
+        "lastSpinDate",
+        "selectedThemeId",
+        "unlockedThemes",
+        "sfxEnabled",
+        "hapticsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LevelRecord": {
+      "title": "LevelRecord",
+      "description": "Best score and star rating record for a single tropical island level.",
+      "type": "object",
+      "properties": {
+        "levelNumber": {
+          "type": "integer",
+          "description": "1-based island level number (1 to 15)."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest score achieved on this level."
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Highest star rating earned on this level (0 to 3)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the player has cleared this level at least once."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when the level record is first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on record update."
+        }
+      },
+      "required": [
+        "levelNumber",
+        "bestScore",
+        "stars",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user player profile, coin wallet, daily reward streaks, and settings."
+    },
+    "/users/{userId}/levels/{levelId}": {
+      "schema": { "$ref": "#/entities/LevelRecord" },
+      "description": "Per-user best scores and star ratings for each of the 15 island levels."
+    }
+  }
+}

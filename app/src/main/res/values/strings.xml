@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Tropic Crush</string>
+    <string name="tagline_tropical_paradise">3D Tropical Fruit Match-3</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="cloud_sync_badge">Cloud Synced</string>
+    <string name="nav_island_map">Island Map</string>
+    <string name="nav_daily_rewards">Daily Rewards</string>
+    <string name="nav_themes">Themes</string>
+    <string name="btn_play_level">Play Level</string>
+    <string name="btn_next_level">Next Island</string>
+    <string name="btn_replay">Replay</string>
+    <string name="btn_back_to_map">Island Map</string>
+    <string name="btn_extra_moves">+5 Moves (100 Coins)</string>
+    <string name="btn_claim_reward">Claim Reward</string>
+    <string name="btn_spin_free">Spin Free!</string>
+    <string name="btn_spin_bonus">Bonus Spin (100 Coins)</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_sound_toggle">Toggle sound effects</string>
+    <string name="cd_close">Close dialog</string>
+</resources>
